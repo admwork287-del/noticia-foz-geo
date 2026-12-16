@@ -147,7 +147,8 @@
       <button id="btn-geo-copia" class="sec" hidden>Copiar dados</button>
     </div>
     <p class="status" id="st-geo">Aguardando autorização do navegador…</p>
-    <div class="mapa" id="mapa"></div>
+    <iframe class="mapa" id="mapa" title="Mapa da localização capturada" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <p class="status" id="link-mapa" hidden><a id="a-mapa" href="#" target="_blank" rel="noopener">Abrir este ponto no OpenStreetMap ↗</a></p>
     <div class="dados" id="geo-dados">
       <dl>
         <dt>Endereço</dt><dd id="d-end">—</dd>
@@ -244,6 +245,8 @@
         (lng - d) + ',' + (lat - d) + ',' + (lng + d) + ',' + (lat + d) +
         '&layer=mapnik&marker=' + lat + ',' + lng;
       box.style.display = 'block';
+      $('a-mapa').href = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=18/' + lat + '/' + lng;
+      $('link-mapa').hidden = false;
 
       const a = await endereco(lat, lng);
       $('d-end').textContent = a.rua || 'não identificado';
